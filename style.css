@@ -1,0 +1,104 @@
+/* Estilos generales */
+body {
+    margin: 0;
+    padding: 0;
+    /* Color de fondo si no se carga la imagen/degradado */
+    background-color: #fce4ec; /* Rosa claro */
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    overflow: hidden; /* Oculta barras de desplazamiento innecesarias */
+}
+
+/* Contenedor del atardecer y tulipanes - Fondo del escenario */
+.sunset-tulips-container {
+    position: fixed; /* Fija el fondo */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Mantenlo detrás de todo */
+    
+    /* Efecto de Atardecer (Gradiente) */
+    background: linear-gradient(to top, #ff9966, #ff5e62, #993399); 
+    /* Colores: Naranja a Rojo a Púrpura (Simulando el cielo del atardecer) */
+}
+
+/* Tulipanes (¡Simulados con un diseño sencillo de CSS!) */
+.sunset-tulips-container::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px; /* Altura del jardín */
+    background: 
+        /* Tallos y hojas (verde) */
+        linear-gradient(90deg, #38761d 5px, transparent 5px) repeat-x,
+        /* Flores/cabezas de tulipán (puedes añadir más si quieres) */
+        radial-gradient(circle at 10% 50%, red 8px, transparent 8px) 10px 90px,
+        radial-gradient(circle at 50% 50%, pink 10px, transparent 10px) 100px 80px,
+        radial-gradient(circle at 90% 50%, yellow 7px, transparent 7px) 200px 95px,
+        #5e8d5e; /* Color base del pasto/jardín */
+    background-size: 
+        20px 100%, /* Tamaño para los tallos */
+        200px 200px, 
+        200px 200px, 
+        200px 200px,
+        100% 100%;
+    background-repeat: no-repeat;
+    background-position: 
+        0 0, 
+        20px 10px, /* Posición de las flores */
+        120px 5px, 
+        220px 15px;
+    z-index: 0;
+}
+
+
+/* Estilo de la caja principal del contenido (similar a la del video) */
+.content-box {
+    background-color: rgba(255, 255, 255, 0.9); /* Fondo blanco semitransparente */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 90%;
+    width: 400px;
+    z-index: 10; /* Asegura que esté encima del fondo */
+}
+
+/* Estilo para el contador */
+#countdown {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #4a148c; /* Morado oscuro */
+    margin: 20px 0;
+    line-height: 1.5;
+}
+
+#countdown span {
+    font-size: 1.5em;
+    color: #e91e63; /* Rosa fuerte */
+    display: inline-block;
+    min-width: 30px; /* Asegura que los números se vean bien */
+}
+
+/* Estilo para las frases */
+.top-phrase {
+    font-size: 1em;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.special-message {
+    font-size: 1.1em;
+    color: #880e4f; /* Color más romántico */
+    padding: 10px;
+    border-top: 2px dashed #ffcdd2;
+    margin-top: 15px;
+    line-height: 1.4;
+}
